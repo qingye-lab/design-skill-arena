@@ -52,4 +52,5 @@ export type ShowcaseItem = {
   }
   demoUrl: string
   sourceUrl?: string
+  matrixTotal?: number
 }

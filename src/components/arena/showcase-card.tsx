@@ -24,7 +24,7 @@ export function ShowcaseCard({ item, index, locale, fixedModel, onOpen, onVote, 
       <span className={styles.coverLabel} aria-hidden="true"><ArrowUpRight size={17} /></span>
     </button>
     <div className={styles.cardInfo}>
-      <div className={styles.cardMeta}><span>{item.tags.slice(0, 2).join(" / ")}</span><span>{item.numericId} / 18</span></div>
+      <div className={styles.cardMeta}><span>{item.tags.slice(0, 2).join(" / ")}</span><span>{item.numericId} / {item.matrixTotal ?? 18}</span></div>
       <button className={styles.cardHeading} onClick={onOpen} aria-label={label}><h3>{fixedModel ? item.title : item.model}</h3><p className={styles.cardSub}>{fixedModel ? item.model : item.title}</p></button>
       <p className={styles.cardGoal} title={`${text.designGoal}: ${designIntent(item, locale)}`}>{designIntent(item, locale)}</p>
       <div className={styles.cardActions}>

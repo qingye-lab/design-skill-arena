@@ -37,20 +37,25 @@ export function galleryItems(
   state: Pick<ArenaState, "model" | "chain" | "query">
 ) {
   const query = state.query.trim().toLocaleLowerCase()
-  return items.filter((item) =>
+  const filtered = items.filter((item) =>
     (state.model === "all" || modelSlug(item) === state.model) &&
     (state.chain === "all" || chainId(item) === state.chain) &&
     (!query || [item.model, item.title, item.skillChainLabel, item.focus, ...item.tags]
       .join(" ").toLocaleLowerCase().includes(query))
   )
+  if (state.model !== "all" && state.chain === "all") {
+    return [...filtered].sort((a, b) => Number(a.numericId) - Number(b.numericId))
+  }
+  return filtered
 }
 
 export function galleryPageSize(
   items: ShowcaseItem[],
   state: Pick<ArenaState, "model" | "chain" | "query">
 ) {
-  const isDefaultCollection = state.model === "all" && state.chain === "all" && !state.query.trim()
-  return isDefaultCollection ? Math.max(1, getModels(items).length) : GALLERY_PAGE_SIZE
+  void items
+  void state
+  return GALLERY_PAGE_SIZE
 }
 
 export function parseArenaState(href: string, items: ShowcaseItem[]): ArenaState {

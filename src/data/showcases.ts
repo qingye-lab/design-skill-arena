@@ -303,6 +303,198 @@ const baseShowcases: ShowcaseItem[] = [
   },
 ]
 
+const orthogonalBaseShowcases: ShowcaseItem[] = [
+  {
+    id: "raw-baseline",
+    numericId: "01",
+    matrixTotal: 10,
+    title: "Raw Baseline",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: [],
+    skillChainLabel: "none",
+    tags: ["Baseline", "Product"],
+    bestFor: "无设计技能的裸模型真实对照基线",
+    focus: "模型原生默认审美、信息架构、中文文案与状态覆盖",
+    reason: "不读取、不应用任何设计 skill，用来度量各设计技能带来的真实净增益。",
+    stylePreset: "standard",
+    screenshots: screenshotFor("raw-baseline"),
+    demoUrl: "/showcase/raw-baseline",
+  },
+  {
+    id: "design-logic",
+    numericId: "02",
+    matrixTotal: 10,
+    title: "Design Logic",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["frontend-design"],
+    skillChainLabel: "frontend-design",
+    tags: ["Design", "Visual"],
+    bestFor: "信息层级和布局逻辑验证",
+    focus: "排版、层级、题材化设计决策与反 AI 套路",
+    reason: "展示 frontend-design 单独作用下的视觉主张与排版方向。",
+    stylePreset: "design",
+    screenshots: screenshotFor("design-logic"),
+    demoUrl: "/showcase/design-logic",
+  },
+  {
+    id: "design-craft",
+    numericId: "03",
+    matrixTotal: 10,
+    title: "Design Craft",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["design-craft"],
+    skillChainLabel: "design-craft",
+    tags: ["Design", "UX", "Polish"],
+    bestFor: "第一性原理闭环、因果同屏与中文精工工作台",
+    focus: "用户闭环、去框化同尺度对比、静音控件、零旁白与中文排版",
+    reason: "展示自建 design-craft v3.0.0 单独作用下的完整产品工作台方向。",
+    stylePreset: "premium",
+    screenshots: screenshotFor("design-craft"),
+    demoUrl: "/showcase/design-craft",
+  },
+  {
+    id: "impeccable-full-flow",
+    numericId: "04",
+    matrixTotal: 10,
+    title: "Impeccable Full Flow",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["impeccable"],
+    skillChainLabel: "impeccable",
+    tags: ["Polish", "UX", "Visual"],
+    bestFor: "高审美完整 UI",
+    focus: "Operate 模式、视觉、UX、可访问性、状态",
+    reason: "展示 impeccable 单独作用下的完整产品页面方向。",
+    stylePreset: "premium",
+    screenshots: screenshotFor("impeccable-full-flow"),
+    demoUrl: "/showcase/impeccable-full-flow",
+  },
+  {
+    id: "ux-pro-reference",
+    numericId: "05",
+    matrixTotal: 10,
+    title: "UX Pro Reference",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["ui-ux-pro-max"],
+    skillChainLabel: "ui-ux-pro-max",
+    tags: ["UX", "Product"],
+    bestFor: "专业 UX 结构和状态覆盖",
+    focus: "本地设计知识库检索、可访问性、状态、布局与响应式",
+    reason: "展示 ui-ux-pro-max 检索式 UX 规范作用下的页面方向。",
+    stylePreset: "ux",
+    screenshots: screenshotFor("ux-pro-reference"),
+    demoUrl: "/showcase/ux-pro-reference",
+  },
+  {
+    id: "concept-builder",
+    numericId: "06",
+    matrixTotal: 10,
+    title: "Concept Builder",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["frontend-app-builder"],
+    skillChainLabel: "frontend-app-builder",
+    tags: ["Visual", "Product"],
+    bestFor: "视觉概念先行的高保真产品画面",
+    focus: "开放式视觉画幅、真实产品摄影概念与高保真落地",
+    reason: "展示 frontend-app-builder 视觉概念驱动流程下的页面方向。",
+    stylePreset: "visual",
+    screenshots: screenshotFor("concept-builder"),
+    demoUrl: "/showcase/concept-builder",
+  },
+  {
+    id: "design-impeccable",
+    numericId: "07",
+    matrixTotal: 10,
+    title: "Design + Impeccable",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["frontend-design", "impeccable"],
+    skillChainLabel: "frontend-design + impeccable",
+    tags: ["Design", "Polish", "Visual"],
+    bestFor: "强视觉主张后的 Operate 级精修",
+    focus: "独特视觉主张与 Operate 交互细节收口",
+    reason: "展示 frontend-design 与 impeccable 分层串联后的页面方向。",
+    stylePreset: "premium",
+    screenshots: screenshotFor("design-impeccable"),
+    demoUrl: "/showcase/design-impeccable",
+  },
+  {
+    id: "design-plus-craft",
+    numericId: "08",
+    matrixTotal: 10,
+    title: "Design + Craft",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["frontend-design", "design-craft"],
+    skillChainLabel: "frontend-design + design-craft",
+    tags: ["Design", "Visual", "Polish"],
+    bestFor: "大胆视觉主张与第一性原理工作台闭环结合",
+    focus: "强艺术指导张力、因果同屏、静音控件与中文精排",
+    reason: "展示 frontend-design 定视觉主张、design-craft v3.0.0 落地闭环与细节的双链对照。",
+    stylePreset: "max",
+    screenshots: screenshotFor("design-plus-craft"),
+    demoUrl: "/showcase/design-plus-craft",
+  },
+  {
+    id: "product-polish-chain",
+    numericId: "09",
+    matrixTotal: 10,
+    title: "Product Polish Chain",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["impeccable", "shadcn", "web-interface-guidelines"],
+    skillChainLabel: "impeccable + shadcn-best-practices + web-interface-guidelines",
+    tags: ["Product", "Component", "Polish", "UX"],
+    bestFor: "真实产品工程组件与无障碍规范落地",
+    focus: "Impeccable 决策、shadcn 组件契约与 Web 规范审计",
+    reason: "展示 impeccable、shadcn 组件体系与界面规范分层串联后的工程页面。",
+    stylePreset: "system",
+    screenshots: screenshotFor("product-polish-chain"),
+    demoUrl: "/showcase/product-polish-chain",
+  },
+  {
+    id: "craft-product-chain",
+    numericId: "10",
+    matrixTotal: 10,
+    title: "Craft Product Chain",
+    provider: "OpenAI",
+    model: "GPT-6.3 Astra",
+    skills: ["design-craft", "shadcn", "web-interface-guidelines"],
+    skillChainLabel: "design-craft + shadcn-best-practices + web-interface-guidelines",
+    tags: ["Design", "Component", "Polish", "UX"],
+    bestFor: "Design Craft 在严格组件契约与无障碍审计下的落地",
+    focus: "第一性原理闭环、shadcn 组件组合、中文精排与 WIG 无障碍审计",
+    reason: "展示 design-craft v3.0.0、shadcn 组件契约与 Web 规范审计串联后的真实产品工作台。",
+    stylePreset: "system",
+    screenshots: screenshotFor("craft-product-chain"),
+    demoUrl: "/showcase/craft-product-chain",
+  },
+]
+
+const orthogonalModels = [
+  { model: "GPT-6.3 Astra", provider: "OpenAI", slug: "gpt-6.3-astra" },
+  { model: "Gemini 4 Neon", provider: "Google", slug: "gemini-4-neon" },
+  { model: "Claude Sonnet 5.6", provider: "Anthropic", slug: "claude-sonnet-5.6" },
+] as const
+
+const generatedOrthogonalShowcases: ShowcaseItem[] = orthogonalModels.flatMap(
+  ({ model, provider, slug }) =>
+    orthogonalBaseShowcases.map((item) => ({
+      ...item,
+      id: `${slug}-${item.id}`,
+      provider,
+      model,
+      screenshots: coverScreenshots(slug, item.id),
+      demoUrl: `/model-showcase/${slug}/${item.id}`,
+      sourceUrl: item.id,
+    }))
+)
+
 const models = [
   { model: "Opus 5.5", provider: "Anthropic", slug: "opus-5.5" },
   { model: "GPT-6 Sol", provider: "OpenAI", slug: "gpt-6-sol" },
@@ -335,6 +527,7 @@ const generatedShowcases: ShowcaseItem[] = models.flatMap(({ model, provider, sl
 )
 
 const registeredShowcases: ShowcaseItem[] = [
+  ...generatedOrthogonalShowcases,
   ...generatedShowcases,
   ...glmShowcases.map((item) => ({
     ...item,
@@ -359,6 +552,9 @@ const registeredShowcases: ShowcaseItem[] = [
 ]
 
 const modelDisplayOrder = [
+  "GPT-6.3 Astra",
+  "Gemini 4 Neon",
+  "Claude Sonnet 5.6",
   "Opus 5.5",
   "GPT-6 Sol",
   "GPT-6 Luna",
@@ -386,8 +582,33 @@ const newestModelFirst = [
   ...registeredModels.filter((model) => !modelDisplayOrder.includes(model as (typeof modelDisplayOrder)[number])),
 ]
 const modelRank = new Map(newestModelFirst.map((model, index) => [model, index]))
-const comboRank = new Map(baseShowcases.map((item, index) => [item.id, index]))
+const comboDisplayOrder = [
+  "design-craft",
+  "design-plus-craft",
+  "craft-product-chain",
+  "raw-baseline",
+  "concept-builder",
+  "design-logic",
+  "impeccable-full-flow",
+  "ux-pro-reference",
+  "design-impeccable",
+  "product-polish-chain",
+  ...baseShowcases
+    .map((item) => item.id)
+    .filter(
+      (id) =>
+        ![
+          "design-logic",
+          "impeccable-full-flow",
+          "ux-pro-reference",
+          "design-impeccable",
+          "product-polish-chain",
+        ].includes(id)
+    ),
+]
+const comboRank = new Map(comboDisplayOrder.map((id, index) => [id, index]))
 
+export const orthogonalChainDefinitions = orthogonalBaseShowcases
 export const showcases: ShowcaseItem[] = [...registeredShowcases].sort((a, b) => {
   const aCombo = comboRank.get(a.sourceUrl ?? a.id) ?? Number.MAX_SAFE_INTEGER
   const bCombo = comboRank.get(b.sourceUrl ?? b.id) ?? Number.MAX_SAFE_INTEGER

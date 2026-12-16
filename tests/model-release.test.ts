@@ -256,4 +256,24 @@ describe("model release voting", () => {
     expect(invalidResponse.status).toBe(400)
     await expect(invalidResponse.json()).resolves.toEqual({ error: "Invalid target." })
   })
+
+  it("accepts votes for GPT-6.3 Astra, Gemini 4 Neon, and Claude Sonnet 5.6 orthogonal chains", async () => {
+    const db = createVotesDb()
+    const response = await onRequestGet({
+      env: { VOTES_DB: db },
+      request: new Request(
+        "https://arena.example/api/votes?ids=gpt-6.3-astra-design-craft,gemini-4-neon-design-plus-craft,claude-sonnet-5.6-craft-product-chain,gpt-6.3-astra-unknown"
+      ),
+    })
+
+    await expect(response.json()).resolves.toEqual({
+      enabled: false,
+      counts: {
+        "gpt-6.3-astra-design-craft": 1,
+        "gemini-4-neon-design-plus-craft": 1,
+        "claude-sonnet-5.6-craft-product-chain": 1,
+      },
+      voted: [],
+    })
+  })
 })

@@ -1,4 +1,7 @@
 const MODEL_SLUGS = [
+  "gpt-6.3-astra",
+  "gemini-4-neon",
+  "claude-sonnet-5.6",
   "opus-5.5",
   "gpt-6-sol",
   "gpt-6-luna",
@@ -21,6 +24,11 @@ const MODEL_SLUGS = [
   "claude-sonnet-5",
 ]
 const SHOWCASE_IDS = [
+  "raw-baseline",
+  "design-craft",
+  "concept-builder",
+  "design-plus-craft",
+  "craft-product-chain",
   "standard-builder",
   "visual-frontend",
   "design-logic",

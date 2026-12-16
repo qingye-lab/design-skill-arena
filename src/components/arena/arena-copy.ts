@@ -34,7 +34,7 @@ const copy = {
     fixedTitle: "保持一致", fixed: ["Muse 产品任务与核心功能要求", "独立可打开的页面", "通过本地 mock 数据展示交互"],
     variedTitle: "允许变化", varied: ["模型与设计技能组合", "布局、视觉表达、文案与主题素材", "组件组织、响应式与交互实现"],
     limitsTitle: "作品记录", limitsBody: "单一任务的独立作品样本，无统一评分。",
-    contributionTitle: "贡献作品", contributionBody: "一个模型，18 种组合。",
+    contributionTitle: "贡献作品", contributionBody: "一个模型，10 种精简正交组合（含 design-craft）。",
     contributionPrompt: "查看贡献提示词", contributingGuide: "阅读贡献指南", contributionDialog: "贡献作品提示词",
   },
   "en-US": {
@@ -71,7 +71,7 @@ const copy = {
     fixedTitle: "Shared conditions", fixed: ["The Muse product brief and core requirements", "Independently accessible pages", "Local mock data for interactions"],
     variedTitle: "Independent decisions", varied: ["Models and design skill chains", "Layout, visual direction, copy, and thematic imagery", "Component structure, responsiveness, and interactions"],
     limitsTitle: "Records and limitations", limitsBody: "Independent samples from a single brief. No standardized scores.",
-    contributionTitle: "Contribute works", contributionBody: "One model. Eighteen chains.",
+    contributionTitle: "Contribute works", contributionBody: "One model. Ten orthogonal chains (including design-craft).",
     contributionPrompt: "View contribution prompt", contributingGuide: "Read the contribution guide", contributionDialog: "Contribution prompt",
   },
 } as const

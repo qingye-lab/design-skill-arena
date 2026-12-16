@@ -1,9 +1,14 @@
 import type { PublicArenaSkill } from "./public-arena-skills"
-import { showcases } from "@/data/showcases"
-import { chainId, getChains, type ArenaLocale } from "./arena-gallery"
+import { orthogonalChainDefinitions } from "@/data/showcases"
+import { chainId, type ArenaLocale } from "./arena-gallery"
 import type { ShowcaseItem } from "@/types/showcase"
 
 const englishGoals: Record<string, string> = {
+  "raw-baseline": "Zero-skill model baseline showing native layout, aesthetics, copy, and state coverage.",
+  "design-craft": "First-principles user loop, co-visible cause and effect, quiet crafted controls, and CJK typography.",
+  "concept-builder": "Visual-concept-first composition with bespoke product imagery and faithful implementation.",
+  "design-plus-craft": "Distinctive art direction paired with first-principles loop closure, quiet controls, and CJK craft.",
+  "craft-product-chain": "First-principles craft combined with shadcn component discipline and web interface guidelines.",
   "standard-builder": "Complete product structure, baseline visual direction, and responsive foundations.",
   "visual-frontend": "Art direction, composition, and typographic character.",
   "design-logic": "Typography, hierarchy, and design decisions rooted in the brief.",
@@ -29,10 +34,14 @@ export function designIntent(item: ShowcaseItem, locale: ArenaLocale) {
 }
 
 export function chainContext(item: ShowcaseItem, locale: ArenaLocale, skills: PublicArenaSkill[]) {
-  const references = item.skills.map((id) => {
-    const skill = skills.find((entry) => entry.id === id)
-    return `${id}: ${skill?.githubUrl ?? skill?.officialUrl ?? (locale === "zh-CN" ? "来源未记录" : "Source not recorded")}`
-  }).join("\n")
+  const references = item.skills.length
+    ? item.skills.map((id) => {
+        const skill = skills.find((entry) => entry.id === id)
+        return `${id}: ${skill?.githubUrl ?? skill?.officialUrl ?? (locale === "zh-CN" ? "来源未记录" : "Source not recorded")}`
+      }).join("\n")
+    : locale === "zh-CN"
+      ? "none: 无设计技能对照基线（直接由模型原生完成）"
+      : "none: Raw zero-skill baseline (generated directly by the model without design skills)"
   if (locale === "en-US") return `Build one independent Muse AI Campaign Studio page.
 Reference model: ${item.model}
 Skill chain: ${item.title} — ${item.skillChainLabel}
@@ -60,31 +69,33 @@ ${references}
 }
 
 export function contributionContext(locale: ArenaLocale) {
-  const chains = getChains(showcases).map((item) => `${item.numericId}. ${chainId(item)} — ${item.skillChainLabel}`).join("\n")
-  if (locale === "en-US") return `Contribute one model to the existing Design Skill Arena repository.
+  const chains = orthogonalChainDefinitions
+    .map((item) => `${item.numericId}. ${item.id} — ${item.skillChainLabel}`)
+    .join("\n")
+  if (locale === "en-US") return `Contribute one model to the existing Design Skill Arena repository (10 orthogonal chains including design-craft).
 MODEL_NAME = your model name
 MODEL_SLUG = your model slug
 
-Create 18 independent Muse AI Campaign Studio pages, one for each chain below. Read AGENTS.md and CONTRIBUTING.md first. Preserve all existing works and unrelated changes. Add model components under src/components/model-showcases/{MODEL_SLUG}/ and independently accessible /model-showcase/{MODEL_SLUG}/{showcaseId} routes. Keep each design independent instead of applying one repeated template. Show the model and skill chain on each page.
+Create 10 independent Muse AI Campaign Studio pages, one for each chain below. Read AGENTS.md and CONTRIBUTING.md first. Complete 01. raw-baseline before reading any design skill to avoid context contamination. Preserve all existing works and unrelated changes. Add model components under src/components/model-showcases/{MODEL_SLUG}/ and independently accessible /model-showcase/{MODEL_SLUG}/{showcaseId} routes. Keep each design driven by its real skill instructions rather than repeating one template or faking unrelated skins. Show the model and skill chain on each page.
 
 ${chains}
 
-Use the shared Muse brief: a campaign workspace for a creative director planning a product launch, with a campaign brief, audience/channel/tone/style controls, three selectable A / B / C concepts, main preview, simulated Reach / CTR / Conversion, Generate / Save / Export, and recent activity. Implement real local interactions, loading, success, error, selected, hover, and focus states. Support desktop and mobile. Do not use iframes inside the contributed works or add scoring or rankings.
+Use the shared Muse brief: a Chinese-primary campaign workspace for a creative director planning a product launch, with a campaign brief, audience/channel/tone/style controls, three selectable A / B / C concepts, main preview, simulated Reach / CTR / Conversion, Generate / Save / Export, and recent activity. Implement real local interactions, loading, success, naturally triggered recoverable errors, selected, hover, and focus states. Support desktop (1440×900) and mobile (390×844) with deterministic initial render (no Date.now()/Math.random() during SSR). Do not use iframes inside the contributed works or add scoring or rankings.
 
-Check each page visually at desktop and mobile sizes. Save real desktop screenshots to public/model-screenshots/{MODEL_SLUG}/{showcaseId}/desktop.png and compressed desktop.webp. Record generation date, exact model identifier, source revisions actually used, page URLs, and validation evidence when available. Run proportional type, lint, and build checks. Report missing evidence honestly.
+Check each page visually at desktop and mobile sizes. Save real desktop screenshots to public/model-screenshots/{MODEL_SLUG}/{showcaseId}/desktop.png and compressed desktop.webp. Record generation date, exact model identifier, source revisions/SHA-256 actually used, page URLs, and validation evidence in PROVENANCE.md. Run proportional type, lint, and build checks. Report missing evidence honestly.
 
 Do not modify the homepage, filtering, pagination, i18n, existing showcase registrations, existing screenshots, or global styles. Leave integration into the gallery to the maintainer.`
-  return `为现有 Design Skill Arena 项目贡献一个模型。
+  return `为现有 Design Skill Arena 项目贡献一个模型（精简正交 10 组对照矩阵，含 design-craft）。
 MODEL_NAME = 当前模型名称
 MODEL_SLUG = 当前模型标识
 
-先阅读 AGENTS.md 与 CONTRIBUTING.md。为下列 18 个组合各自创建一个独立的 Muse AI Campaign Studio 页面。保留现有作品及无关修改。组件放入 src/components/model-showcases/{MODEL_SLUG}/，页面通过 /model-showcase/{MODEL_SLUG}/{showcaseId} 独立打开。18 件作品应各自设计，不能复用同一视觉模板。每页显示模型与技能组合。
+先阅读 AGENTS.md 与 CONTRIBUTING.md。为下列 10 个正交组合各自创建一个独立的 Muse AI Campaign Studio 页面（必须最先在未读取任何设计 skill 前完成 01. raw-baseline 以避免上下文污染）。保留现有作品及无关修改。组件放入 src/components/model-showcases/{MODEL_SLUG}/，页面通过 /model-showcase/{MODEL_SLUG}/{showcaseId} 独立打开。每页由对应技能的真实规则驱动，不能复用同一视觉模板或硬套无关皮肤。每页显示模型与技能组合。
 
 ${chains}
 
-沿用共同 Muse 需求：为负责新品发布的创意总监设计营销活动工作台，包含 brief、受众/渠道/语气/视觉风格控件、A / B / C 三个可切换方案、主预览、Reach / CTR / Conversion 模拟指标、Generate / Save / Export 和最近活动。实现真实本地交互，覆盖加载、成功、错误、选中、悬停与焦点状态，适配桌面和手机。贡献作品内部不使用 iframe，不加入评分或排名。
+沿用共同 Muse 需求：为负责新品发布的创意总监设计以中文界面为主的营销活动工作台，包含 brief、受众/渠道/语气/视觉风格控件、A / B / C 三个可切换方案、主预览、Reach / CTR / Conversion 模拟指标、Generate / Save / Export 和最近活动。实现真实本地交互，覆盖加载、成功、自然触发的可恢复错误、选中、悬停与焦点状态，适配桌面（1440×900）和手机（390×844），首帧渲染确定性（严禁 SSR 期间调用 Date.now()/Math.random()）。贡献作品内部不使用 iframe，不加入评分或排名。
 
-逐页检查桌面和手机效果。保存真实桌面截图到 public/model-screenshots/{MODEL_SLUG}/{showcaseId}/desktop.png，并提供压缩 desktop.webp。尽可能记录生成日期、完整模型标识、实际使用的技能来源修订、页面 URL 和验证证据。运行相应类型、lint 与构建检查，如实说明缺失证据。
+逐页检查桌面和手机效果。保存真实桌面截图到 public/model-screenshots/{MODEL_SLUG}/{showcaseId}/desktop.png，并提供压缩 desktop.webp。在 PROVENANCE.md 中如实记录生成日期、完整模型标识、实际使用的技能来源修订/SHA-256、页面 URL、工具降级与验证证据。运行相应类型、lint 与构建检查，如实说明缺失证据。
 
 不修改首页、卡片、模型筛选、分页、i18n、现有展示注册数据、已有截图或全局样式。由维护者另行整合首页。`
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
-import { showcases } from "@/data/showcases"
+import { orthogonalChainDefinitions, showcases } from "@/data/showcases"
 import { skills } from "@/data/skills"
-import { arenaHref, chainId, galleryItems, galleryPageSize, getChains, getModels, modelSlug, pageNumbers, parseArenaState } from "@/lib/arena-gallery"
+import { arenaHref, chainId, GALLERY_PAGE_SIZE, galleryItems, galleryPageSize, getChains, getModels, modelSlug, pageNumbers, parseArenaState } from "@/lib/arena-gallery"
 import { chainContext, contributionContext, designIntent } from "@/lib/arena-context"
 import { getPublicArenaSkills } from "@/lib/public-arena-skills"
 
@@ -10,25 +10,24 @@ const first = showcases[0]
 function parse(query: string) { return parseArenaState(`/${query}`, showcases) }
 
 describe("gallery grouping and fixed conditions", () => {
-  it("keeps each skill chain together on a complete default page", () => {
+  it("leads the default gallery with the newest orthogonal models and keeps clean 18-card pages", () => {
     const state = { model: "all", chain: "all", query: "" }
     const ordered = galleryItems(showcases, state)
     const pageSize = galleryPageSize(showcases, state)
     const firstPage = ordered.slice(0, pageSize)
-    const secondPage = ordered.slice(pageSize, pageSize * 2)
 
     expect(ordered).toEqual(showcases)
-    expect(pageSize).toBe(getModels(showcases).length)
-    expect(new Set(firstPage.map(chainId))).toEqual(new Set([chainId(firstPage[0])]))
-    expect(firstPage.map(modelSlug)).toEqual(getModels(showcases).map(modelSlug))
-    expect(new Set(secondPage.map(chainId))).toEqual(new Set([chainId(secondPage[0])]))
-    expect(chainId(secondPage[0])).not.toBe(chainId(firstPage[0]))
+    expect(pageSize).toBe(GALLERY_PAGE_SIZE)
+    expect(firstPage.slice(0, 3).map(chainId)).toEqual(["design-craft", "design-craft", "design-craft"])
+    expect(firstPage.slice(0, 3).map(modelSlug)).toEqual(["gpt-6.3-astra", "gemini-4-neon", "claude-sonnet-5.6"])
+    expect(getModels(showcases).slice(0, 3).map(modelSlug)).toEqual(["gpt-6.3-astra", "gemini-4-neon", "claude-sonnet-5.6"])
   })
-  it("uses the canonical chain order when a model is fixed, and the canonical model order when a chain is fixed", () => {
+  it("orders a single model by numericId (01..10 / 01..18) and orders a shared chain by newest models first", () => {
     const modelWorks = galleryItems(showcases, { model: modelSlug(first), chain: "all", query: "" })
-    expect(modelWorks.map(chainId)).toEqual(getChains(showcases).map(chainId))
-    const chainWorks = galleryItems(showcases, { model: "all", chain: chainId(first), query: "" })
-    expect(chainWorks.map(modelSlug)).toEqual(getModels(showcases).map(modelSlug))
+    expect(modelWorks.map((item) => item.numericId)).toEqual(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"])
+    const sharedChainWorks = galleryItems(showcases, { model: "all", chain: "design-logic", query: "" })
+    expect(sharedChainWorks.map(modelSlug)).toEqual(getModels(showcases).map(modelSlug))
+    expect(getChains(showcases).map(chainId)).toContain("design-craft")
   })
   it("intersects both filters with a case-insensitive search, including the empty result path", () => {
     expect(galleryItems(showcases, { model: modelSlug(first), chain: chainId(first), query: first.model.toUpperCase() })).toEqual([first])
@@ -81,8 +80,9 @@ describe("public skill records and reusable context", () => {
     expect(JSON.stringify(sources)).not.toMatch(/\/Users\/|localPath|installCommands|usageCommands|\"status\"/)
     expect(sources.find((skill) => skill.id === "frontend-skill")).toMatchObject({ historical: true })
     expect(sources.find((skill) => skill.id === "frontend-skill")?.revision).toMatch(/^[a-f0-9]{40}$/)
+    expect(sources.find((skill) => skill.id === "design-craft")?.revision).toMatch(/^[a-f0-9]{40}$/)
   })
-  it("provides one-work context and distinguishes it from the complete 18-work contribution task", () => {
+  it("provides one-work context and distinguishes it from the 10-work orthogonal contribution task", () => {
     for (const locale of ["zh-CN", "en-US"] as const) {
       const single = chainContext(first, locale, sources)
       expect(single).toContain(first.model)
@@ -91,8 +91,8 @@ describe("public skill records and reusable context", () => {
       expect(single).not.toContain("src/components/model-showcases")
       expect(single).not.toContain("/Users/")
       const contribution = contributionContext(locale)
-      getChains(showcases).forEach((item) => expect(contribution).toContain(chainId(item)))
-      expect(contribution).toContain("18")
+      orthogonalChainDefinitions.forEach((item) => expect(contribution).toContain(item.id))
+      expect(contribution).toContain("10")
       expect(showcases.every((item) => designIntent(item, locale).length > 0)).toBe(true)
     }
   })

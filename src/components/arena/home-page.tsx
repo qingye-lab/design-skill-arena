@@ -19,7 +19,10 @@ import styles from "./arena.module.css"
 const WorkDetail = dynamic(() => import("./work-detail"))
 const models = getModels(showcases)
 const chains = getChains(showcases)
-const heroWorks = models.slice(0, 3)
+const heroWorks = models.slice(0, 3).map((entry) => {
+  const slug = modelSlug(entry)
+  return showcases.find((item) => modelSlug(item) === slug && chainId(item) === "design-craft") ?? entry
+})
 
 export function HomePage({ sources }: { sources: PublicArenaSkill[] }) {
   const { state, update } = useArenaLocation()

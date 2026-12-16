@@ -2,6 +2,26 @@ import type { SkillRecord } from "@/types/showcase"
 
 export const skills: SkillRecord[] = [
   {
+    id: "design-craft",
+    name: "design-craft",
+    type: "local-skill",
+    status: "installed",
+    summary:
+      "以第一性原理用户闭环为核心的设计与打磨技能（v3.0.0），强调因果同屏、去框化与静音控件、零界面说教、中文与中英混排精工及实测返工。",
+    summaryEn:
+      "A first-principles UI design and craft skill (v3.0.0) focused on user loops, co-visible cause and effect, quiet crafted controls, zero UI narration, CJK typography, and live rework.",
+    localPath: "/Volumes/SUNSANG 1/Codex/design-craft/SKILL.md",
+    officialUrl: "https://github.com/qingye-lab/design-craft",
+    githubUrl:
+      "https://github.com/qingye-lab/design-craft/tree/c956f0176b8db02b3dfd63e624639b84bdea3204",
+    installCommands: ["Copy design-craft/ (SKILL.md + references/) into the agent skills directory"],
+    usageCommands: ["Use for new UI, single-screen lifts, full rebuilds, local polish, or read-only critiques."],
+    notes: [
+      "自建纯 Markdown 零依赖设计技能，当前接入版本为 v3.0.0（commit c956f01）。",
+      "覆盖 Design Craft、Design + Craft 与 Craft Product Chain 三组对照。",
+    ],
+  },
+  {
     id: "frontend-app-builder",
     name: "frontend-app-builder",
     type: "local-skill",

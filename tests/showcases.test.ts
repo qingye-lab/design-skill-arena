@@ -6,7 +6,12 @@ import { skills } from "@/data/skills"
 import { allModels, showcases } from "@/data/showcases"
 import { messages } from "@/i18n"
 
-const expectedModels = [
+const orthogonalModels = [
+  "GPT-6.3 Astra",
+  "Gemini 4 Neon",
+  "Claude Sonnet 5.6",
+]
+const legacyModels = [
   "Opus 5.5",
   "GPT-6 Sol",
   "GPT-6 Luna",
@@ -28,7 +33,11 @@ const expectedModels = [
   "Claude Opus 5",
   "Claude sonnet 5",
 ]
+const expectedModels = [...orthogonalModels, ...legacyModels]
 const newestModelsFirst = [
+  "GPT-6.3 Astra",
+  "Gemini 4 Neon",
+  "Claude Sonnet 5.6",
   "Opus 5.5",
   "GPT-6 Sol",
   "GPT-6 Luna",
@@ -53,12 +62,15 @@ const newestModelsFirst = [
 
 describe("showcases", () => {
   it("keeps all model showcase collections", () => {
-    expect(showcases).toHaveLength(expectedModels.length * 18)
+    expect(showcases).toHaveLength(orthogonalModels.length * 10 + legacyModels.length * 18)
   })
 
-  it("keeps 18 showcases per model", () => {
+  it("keeps 10 orthogonal showcases for new models and 18 for legacy models", () => {
     expect(new Set(showcases.map((item) => item.model))).toEqual(new Set(expectedModels))
-    expectedModels.forEach((model) => {
+    orthogonalModels.forEach((model) => {
+      expect(showcases.filter((item) => item.model === model)).toHaveLength(10)
+    })
+    legacyModels.forEach((model) => {
       expect(showcases.filter((item) => item.model === model)).toHaveLength(18)
     })
   })
@@ -69,15 +81,14 @@ describe("showcases", () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it("orders filters and gallery by newest models within each skill chain", () => {
+  it("orders filters and gallery with newest design-craft models first", () => {
     expect(allModels).toEqual(newestModelsFirst)
-    expect(showcases.slice(0, expectedModels.length).map((item) => item.title)).toEqual(
-      expectedModels.map(() => "Standard Builder")
+    expect(showcases.slice(0, orthogonalModels.length).map((item) => item.title)).toEqual(
+      orthogonalModels.map(() => "Design Craft")
     )
-    expect(showcases.slice(0, expectedModels.length).map((item) => item.model)).toEqual(newestModelsFirst)
-    expect(showcases.slice(expectedModels.length, expectedModels.length * 2).map((item) => item.title)).toEqual(
-      expectedModels.map(() => "Visual Frontend")
-    )
+    expect(showcases.slice(0, orthogonalModels.length).map((item) => item.model)).toEqual(orthogonalModels)
+    const designLogicWorks = showcases.filter((item) => (item.sourceUrl ?? item.id) === "design-logic")
+    expect(designLogicWorks.map((item) => item.model)).toEqual(newestModelsFirst)
   })
 
   it("points gallery covers to existing compressed images", () => {
